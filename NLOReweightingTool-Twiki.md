@@ -46,12 +46,15 @@ Go to producer directory
 
 `cd producer`
 
-`python shelf.py` 
-This will create Python shelve object, which stores tan(beta) vs Yukawa couplings from Stefan's file, locating in the producer/data directory) 
--> The resulting shelve object is already uploaded to the git (Yukawa_A.db) and not necessary to redo this step, unless we want to do the heavy Higgs (H) case
+`python shelf.py`
 
-> python ReweightingTool.py
--> Produce reweighting file with the settings in config.ini (which should be easy to understand)
--> Compare the PY8 and MSSM distribution and derive the weight (MSSM/PY8 ratio) as a function of Higgs pT
--> Fit the ratio with 6th order polinominal
--> This will create Reweight.root in the user directory
+This will create Python shelve object, which stores tan(beta) vs Yukawa couplings from Stefan's file, locating in the producer/data directory. The resulting shelve object is already uploaded to the git (Yukawa_A.db) and not necessary to redo this step, unless we want to do the heavy Higgs (H).
+
+`python ReweightingTool.py`
+
+This macro will Produce reweighting file with the settings in config.ini (which should be easy to understand).
+
+This macro compare the PY8 and MSSM distribution and derive the weight (MSSM/PY8 ratio) as a function of Higgs pT. The fitting function is exponential + pol3. (empirically, this was the best).
+
+The macro also produces validation.pdf, where you can check if your fitting went OK or not.
+You can change output ROOT file location as you wish.
